@@ -2,16 +2,16 @@
 
 A local-first Python CLI for tracking data retention, access requests, and evidence in small teams.
 
-It keeps a simple register in SQLite, provides a dry-run retention report, and exports records as CSV. It does not send requests to external services or delete source data automatically.
+It keeps a simple register in SQLite, provides an advisory retention report, and exports records as CSV. It does not send requests to external services or delete source data automatically.
 
 ## Quick start
 
 Requires Python 3.11+.
 
 ```sh
-python -m privacyledger.cli init --db privacyledger.db
-python -m privacyledger.cli add-system --name "Support inbox" --owner "Operations" --retention-days 90
-python -m privacyledger.cli report --db privacyledger.db
+python -m privacyledger.cli --db privacyledger.db init
+python -m privacyledger.cli --db privacyledger.db add-system --name "Support inbox" --owner "Operations" --retention-days 90
+python -m privacyledger.cli --db privacyledger.db report
 ```
 
 ## Design notes
