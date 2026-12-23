@@ -59,12 +59,17 @@ def report(db: sqlite3.Connection, output: Path | None) -> None:
         FROM systems s LEFT JOIN reviews r ON r.system_id = s.id
         GROUP BY s.id ORDER BY s.name COLLATE NOCASE
     """)
-    writer = csv.writer(output.open("w", newline="", encoding="utf-8") if output else sys.stdout)
-    writer.writerow(["system", "owner", "retention_days", "review_due", "last_review"])
-    for row in rows:
-        anchor = row["last_review"] or row["created_at"]
-        due = datetime.fromisoformat(anchor).date() + timedelta(days=row["retention_days"])
-        writer.writerow([row["name"], row["owner"], row["retention_days"], due.isoformat(), row["last_review"] or ""])
+    destination = output.open("w", newline="", encoding="utf-8") if output else None
+    try:
+        writer = csv.writer(destination if destination else sys.stdout)
+        writer.writerow(["system", "owner", "retention_days", "review_due", "last_review"])
+        for row in rows:
+            anchor = row["last_review"] or row["created_at"]
+            due = datetime.fromisoformat(anchor).date() + timedelta(days=row["retention_days"])
+            writer.writerow([row["name"], row["owner"], row["retention_days"], due.isoformat(), row["last_review"] or ""])
+    finally:
+        if destination:
+            destination.close()
 
 
 def main() -> None:
