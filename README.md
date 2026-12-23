@@ -1,6 +1,6 @@
 # PrivacyLedger
 
-A local-first Python CLI for tracking data retention, access requests, and evidence in small teams.
+A local-first Python CLI for cataloguing systems, retention windows, and review dates in small teams.
 
 It keeps a simple register in SQLite, provides an advisory retention report, and exports records as CSV. It does not send requests to external services or delete source data automatically.
 
